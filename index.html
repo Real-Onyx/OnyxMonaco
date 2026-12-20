@@ -172,36 +172,7 @@
 				editor.setValue(x);
 			}
 
-            SetText(`--[[
-    Welcome to Onyx Monaco!
-
-    Resets the local character by killing the humanoid.
-]]
-
-local Players = game:GetService("Players")
-
-local function resetCharacter(player)
-    local character = player and player.Character
-
-    if not character then
-        warn("Character not found")
-        return false
-    end
-
-    -- WaitForChild with a timeout, so the script never hangs forever
-    local humanoid = character:WaitForChild("Humanoid", 5)
-
-    if not humanoid then
-        warn("Humanoid not found")
-        return false
-    end
-
-    humanoid.Health = 0
-
-    return true
-end
-
-resetCharacter(Players.LocalPlayer)`)
+            SetText(`print("Hello, World!")`)
 
 			AddIntellisense = function (l, k, d, i) {
 				var t;
@@ -283,21 +254,105 @@ resetCharacter(Players.LocalPlayer)`)
 					  }
 				}
 
-				for (const Key of ["_G", "_VERSION", "Enum", "game", "plugin", "shared", "script", "workspace", "DebuggerManager", "elapsedTime", "LoadLibrary", "PluginManager", "settings", "tick", "time", "typeof", "UserSettings"])
+				// -- [Globals] --
+				for (const Key of ["_G", "_VERSION", "Enum", "NormalId", "wait", "task", "game", "plugin", "shared", "script", "workspace", "DebuggerManager", "elapsedTime", "LoadLibrary", "PluginManager", "settings", "tick", "time", "typeof", "UserSettings", "version", "stats", "gcinfo", "buffer", "bit32", "utf8", "os", "Drawing"])
                     AddIntellisense(Key, "Keyword", Key, Key);
 
-				for (const Key of ["and", "break", "do", "else", "elseif", "end", "false", "for", "function", "if", "in", "local", "nil", "not", "or", "repeat", "return", "then", "true", "until", "while"])
+				// -- [Keywords] --
+				for (const Key of ["and", "break", "continue", "do", "else", "elseif", "end", "export", "false", "for", "function", "if", "in", "local", "nil", "not", "or", "repeat", "return", "then", "true", "type", "until", "while"])
                     AddIntellisense(Key, "Variable", Key, Key);
 
-                for (const Key of ["math.abs", "math.acos", "math.asin", "math.atan", "math.atan2", "math.ceil", "math.cos", "math.cosh", "math.deg", "math.exp", "math.floor", "math.fmod", "math.frexp", "math.huge", "math.ldexp", "math.log", "math.max", "math.min", "math.modf", "math.pi", "math.pow", "math.rad", "math.random", "math.randomseed", "math.sin", "math.sinh", "math.sqrt", "math.tan", "math.tanh", "table.concat", "table.foreach", "table.foreachi", "table.sort", "table.insert", "table.remove", "Color3.new", "Instance.new", "BrickColor.new", "Vector3.new", "Vector2.new", "debug.gethook", "debug.getinfo", "debug.getlocal", "debug.getmetatable", "debug.getregistry", "debug.getupvalue", "debug.getuservalue", "debug.sethook", "debug.setlocal", "debug.setmetatable", "debug.setupvalue", "debug.setuservalue", "debug.traceback", "debug.upvalueid", "debug.upvaluejoin", "string.byte", "string.char", "string.dump", "string.find", "string.format", "string.gmatch", "string.gsub", "string.len", "string.lower", "string.match", "string.rep", "string.reverse", "string.sub", "string.upper", "coroutine.create", "coroutine.resume", "coroutine.running", "coroutine.status", "coroutine.wrap", "coroutine.yield"])
+				// -- [Libraries] --
+                for (const Key of [
+					"math.abs", "math.acos", "math.asin", "math.atan", "math.atan2", "math.ceil", "math.clamp", "math.cos", "math.cosh", "math.deg", "math.exp", "math.floor", "math.fmod", "math.frexp", "math.huge", "math.ldexp", "math.lerp", "math.log", "math.log10", "math.max", "math.min", "math.modf", "math.noise", "math.pi", "math.pow", "math.rad", "math.random", "math.randomseed", "math.round", "math.sign", "math.sin", "math.sinh", "math.sqrt", "math.tan", "math.tanh",
+
+					"table.clear", "table.clone", "table.concat", "table.create", "table.find", "table.foreach", "table.foreachi", "table.freeze", "table.getn", "table.insert", "table.isfrozen", "table.maxn", "table.move", "table.pack", "table.remove", "table.sort", "table.unpack",
+
+					"string.byte", "string.char", "string.dump", "string.find", "string.format", "string.gmatch", "string.gsub", "string.len", "string.lower", "string.match", "string.pack", "string.packsize", "string.rep", "string.reverse", "string.split", "string.sub", "string.unpack", "string.upper",
+
+					"coroutine.close", "coroutine.create", "coroutine.isyieldable", "coroutine.resume", "coroutine.running", "coroutine.status", "coroutine.wrap", "coroutine.yield",
+
+					"os.clock", "os.date", "os.difftime", "os.time",
+
+					"task.cancel", "task.defer", "task.delay", "task.desynchronize", "task.spawn", "task.synchronize", "task.wait",
+
+					"utf8.char", "utf8.charpattern", "utf8.codepoint", "utf8.codes", "utf8.graphemes", "utf8.len", "utf8.nfcnormalize", "utf8.nfdnormalize", "utf8.offset",
+
+					"bit32.arshift", "bit32.band", "bit32.bnot", "bit32.bor", "bit32.btest", "bit32.bxor", "bit32.byteswap", "bit32.countlz", "bit32.countrz", "bit32.extract", "bit32.lrotate", "bit32.lshift", "bit32.replace", "bit32.rrotate", "bit32.rshift",
+
+					"buffer.copy", "buffer.create", "buffer.fill", "buffer.fromstring", "buffer.len", "buffer.readbits", "buffer.readf32", "buffer.readf64", "buffer.readi8", "buffer.readi16", "buffer.readi32", "buffer.readstring", "buffer.readu8", "buffer.readu16", "buffer.readu32", "buffer.tostring", "buffer.writebits", "buffer.writef32", "buffer.writef64", "buffer.writei8", "buffer.writei16", "buffer.writei32", "buffer.writestring", "buffer.writeu8", "buffer.writeu16", "buffer.writeu32",
+
+					"debug.gethook", "debug.getinfo", "debug.getlocal", "debug.getmetatable", "debug.getregistry", "debug.getupvalue", "debug.getuservalue", "debug.info", "debug.profilebegin", "debug.profileend", "debug.resetmemorycategory", "debug.sethook", "debug.setlocal", "debug.setmemorycategory", "debug.setmetatable", "debug.setupvalue", "debug.setuservalue", "debug.traceback", "debug.upvalueid", "debug.upvaluejoin"
+				])
 					AddIntellisense(Key, "Method", Key, Key);
 
-				for (const Key of ["Drawing", "debug", "Instance", "Color3", "Vector3", "Vector2", "BrickColor", "math", "table", "string", "coroutine", "Humanoid", "ClickDetector", "LocalScript", "Model", "ModuleScript", "Mouse", "Part", "Player", "Script", "Tool", "RunService", "UserInputService", "Workspace"])
+				// -- [Constructors] --
+				for (const Key of [
+					"Instance.new", "Drawing.new", "Random.new", "Ray.new", "Rect.new", "Region3.new", "Region3int16.new", "TweenInfo.new", "PhysicalProperties.new", "RaycastParams.new", "OverlapParams.new", "Axes.new", "Faces.new", "Vector2int16.new", "Vector3int16.new", "PathWaypoint.new", "SharedTable.new",
+
+					"Vector3.new", "Vector3.zero", "Vector3.one", "Vector3.xAxis", "Vector3.yAxis", "Vector3.zAxis", "Vector3.FromNormalId", "Vector3.FromAxis",
+					"Vector2.new", "Vector2.zero", "Vector2.one", "Vector2.xAxis", "Vector2.yAxis",
+
+					"CFrame.new", "CFrame.Angles", "CFrame.identity", "CFrame.lookAt", "CFrame.fromAxisAngle", "CFrame.fromEulerAngles", "CFrame.fromEulerAnglesXYZ", "CFrame.fromEulerAnglesYXZ", "CFrame.fromMatrix", "CFrame.fromOrientation",
+
+					"Color3.new", "Color3.fromRGB", "Color3.fromHSV", "Color3.fromHex",
+					"BrickColor.new", "BrickColor.random", "BrickColor.palette",
+					"UDim.new", "UDim2.new", "UDim2.fromScale", "UDim2.fromOffset",
+					"NumberRange.new", "NumberSequence.new", "NumberSequenceKeypoint.new", "ColorSequence.new", "ColorSequenceKeypoint.new",
+
+					"DateTime.now", "DateTime.fromUnixTimestamp", "DateTime.fromUnixTimestampMillis", "DateTime.fromIsoDate", "DateTime.fromLocalTime", "DateTime.fromUniversalTime",
+					"Font.new", "Font.fromEnum", "Font.fromName", "Font.fromId"
+				])
+					AddIntellisense(Key, "Constructor", Key, Key);
+
+				// -- [Enums] --
+				for (const Key of ["Enum.KeyCode", "Enum.UserInputType", "Enum.UserInputState", "Enum.Material", "Enum.EasingStyle", "Enum.EasingDirection", "Enum.HumanoidStateType", "Enum.HumanoidRigType", "Enum.RaycastFilterType", "Enum.PartType", "Enum.NormalId", "Enum.Axis", "Enum.Font", "Enum.TextXAlignment", "Enum.TextYAlignment", "Enum.SortOrder", "Enum.FillDirection", "Enum.HorizontalAlignment", "Enum.VerticalAlignment", "Enum.CameraType", "Enum.CameraMode", "Enum.RenderPriority", "Enum.MouseBehavior", "Enum.ZIndexBehavior", "Enum.SizeConstraint", "Enum.ScaleType", "Enum.PlaybackState", "Enum.AnimationPriority", "Enum.SurfaceType", "Enum.CollisionFidelity", "Enum.RollOffMode", "Enum.ApplyStrokeMode", "Enum.ThumbnailType", "Enum.ThumbnailSize"])
+					AddIntellisense(Key, "Enum", Key, Key);
+
+				// -- [Services And Classes] --
+				for (const Key of [
+					"Drawing", "debug", "Instance", "Color3", "Vector3", "Vector2", "BrickColor", "math", "table", "string", "coroutine", "Humanoid", "ClickDetector", "LocalScript", "Model", "ModuleScript", "Mouse", "Part", "Player", "Script", "Tool", "RunService", "UserInputService", "Workspace",
+
+					"CFrame", "UDim", "UDim2", "Ray", "Random", "Rect", "Region3", "TweenInfo", "NumberRange", "NumberSequence", "ColorSequence", "DateTime", "Font", "Axes", "Faces", "RaycastParams", "OverlapParams", "PhysicalProperties",
+
+					"Players", "Lighting", "ReplicatedStorage", "ReplicatedFirst", "ServerStorage", "ServerScriptService", "StarterGui", "StarterPack", "StarterPlayer", "TweenService", "HttpService", "TeleportService", "MarketplaceService", "CollectionService", "ContextActionService", "Debris", "PathfindingService", "SoundService", "TextService", "TextChatService", "GuiService", "CoreGui", "Chat", "ProximityPromptService", "PhysicsService", "MessagingService", "DataStoreService", "BadgeService", "GroupService", "VirtualUser", "VirtualInputManager", "Stats", "NetworkClient", "StarterPlayerScripts", "StarterCharacterScripts", "Teams", "UserService", "LocalizationService", "TextureService", "AnimationClipProvider",
+
+					"BasePart", "MeshPart", "UnionOperation", "WedgePart", "SpawnLocation", "Seat", "VehicleSeat", "Terrain", "Camera", "Folder", "Attachment", "Weld", "WeldConstraint", "Motor6D", "HingeConstraint", "BodyVelocity", "BodyPosition", "BodyGyro", "BodyForce", "LinearVelocity", "AlignPosition", "AlignOrientation",
+					"RemoteEvent", "RemoteFunction", "BindableEvent", "BindableFunction", "StringValue", "NumberValue", "IntValue", "BoolValue", "ObjectValue", "CFrameValue", "Color3Value", "Vector3Value",
+					"ScreenGui", "BillboardGui", "SurfaceGui", "Frame", "ScrollingFrame", "TextLabel", "TextButton", "TextBox", "ImageLabel", "ImageButton", "ViewportFrame", "UICorner", "UIStroke", "UIListLayout", "UIGridLayout", "UIPadding", "UIGradient", "UIScale", "UIAspectRatioConstraint",
+					"Sound", "Animation", "Animator", "AnimationTrack", "Highlight", "Decal", "Texture", "PointLight", "SpotLight", "SurfaceLight", "ParticleEmitter", "Beam", "Trail", "Fire", "Smoke", "Sparkles", "Explosion", "ForceField", "ProximityPrompt", "Accessory", "Shirt", "Pants"
+				])
 					AddIntellisense(Key, "Class", Key, Key);
 
-				for (const Key of ["print", "warn", "wait", "info", "printidentity", "assert", "collectgarbage", "error", "getfenv", "getmetatable", "setmetatable", "ipairs", "loadfile", "loadstring", "newproxy", "next", "pairs", "pcall", "spawn", "rawequal", "rawget", "rawset", "select", "tonumber", "tostring", "type", "unpack", "xpcall", "delay", "stats", ":Remove()", ":BreakJoints()", ":GetChildren()", ":FindFirstChild()", ":FireServer()", ":InvokeServer()", ":ClearAllChildren()", ":Clone()", ":Destroy()", ":FindFirstAncestor()", ":FindFirstAncestorOfClass()", ":FindFirstAncestorWhichIsA()", ":FindFirstChildOfClass()", ":FindFirstChildWhichIsA()", ":GetDebugId()", ":GetDescendants()", ":GetFullName()", ":IsA()", ":GetPropertyChangedSignal()", ":IsAncestorOf()", ":IsDescendantOf()", ":WaitForChild()", ":Connect()", ":AncestryChanged()", ":Changed()", ":ChildAdded()", ":ChildRemoved()", ":DescendantAdded()", ":DescendantRemoving()", ":GetService()", ":GetObjects()", ":HttpGet()", ":Wait()"])
+				// -- [Functions And Methods] --
+				for (const Key of [
+					"print", "warn", "wait", "info", "printidentity", "assert", "collectgarbage", "error", "getfenv", "setfenv", "getmetatable", "setmetatable", "ipairs", "pairs", "loadfile", "loadstring", "load", "dofile", "newproxy", "next", "pcall", "xpcall", "spawn", "delay", "rawequal", "rawget", "rawset", "rawlen", "require", "select", "tonumber", "tostring", "type", "typeof", "unpack", "stats", "tick", "time", "elapsedTime", "gcinfo",
+
+					":Remove()", ":BreakJoints()", ":GetChildren()", ":FindFirstChild()", ":FireServer()", ":InvokeServer()", ":ClearAllChildren()", ":Clone()", ":Destroy()", ":FindFirstAncestor()", ":FindFirstAncestorOfClass()", ":FindFirstAncestorWhichIsA()", ":FindFirstChildOfClass()", ":FindFirstChildWhichIsA()", ":GetDebugId()", ":GetDescendants()", ":GetFullName()", ":IsA()", ":GetPropertyChangedSignal()", ":IsAncestorOf()", ":IsDescendantOf()", ":WaitForChild()", ":Connect()", ":AncestryChanged()", ":Changed()", ":ChildAdded()", ":ChildRemoved()", ":DescendantAdded()", ":DescendantRemoving()", ":GetService()", ":GetObjects()", ":HttpGet()", ":Wait()",
+
+					":FindService()", ":GetAttribute()", ":SetAttribute()", ":GetAttributes()", ":GetAttributeChangedSignal()", ":GetTags()", ":AddTag()", ":RemoveTag()", ":HasTag()", ":SetAttributes()", ":IsPropertyModified()",
+					":Once()", ":Disconnect()", ":ConnectParallel()",
+					":FireClient()", ":FireAllClients()", ":InvokeClient()", ":Fire()", ":Invoke()",
+					":GetPlayers()", ":GetPlayerFromCharacter()", ":GetPlayerByUserId()", ":LoadCharacter()", ":Kick()", ":GetMouse()", ":HasAppearanceLoaded()", ":GetRankInGroup()", ":IsInGroup()", ":IsFriendsWith()",
+					":TakeDamage()", ":MoveTo()", ":Move()", ":ChangeState()", ":GetState()", ":EquipTool()", ":UnequipTools()", ":LoadAnimation()", ":GetPlayingAnimationTracks()", ":AddAccessory()", ":GetAccessories()", ":ApplyDescription()",
+					":GetPivot()", ":PivotTo()", ":GetBoundingBox()", ":GetExtentsSize()", ":SetPrimaryPartCFrame()", ":GetModelCFrame()", ":ScaleTo()", ":GetScale()",
+					":GetMass()", ":ApplyImpulse()", ":ApplyAngularImpulse()", ":GetTouchingParts()", ":GetConnectedParts()", ":SetNetworkOwner()", ":GetNetworkOwner()", ":GetNetworkOwnershipAuto()", ":CanCollideWith()", ":GetRootPart()", ":Resize()", ":MakeJoints()", ":BreakJoints()",
+					":Create()", ":Play()", ":Pause()", ":Cancel()", ":Stop()", ":Resume()", ":AdjustSpeed()", ":Raycast()", ":Spherecast()", ":Blockcast()", ":GetPartBoundsInBox()", ":GetPartBoundsInRadius()", ":GetPartsInPart()", ":GetServerTimeNow()",
+					":WorldToViewportPoint()", ":WorldToScreenPoint()", ":ViewportPointToRay()", ":ScreenPointToRay()", ":GetPartsObscuringTarget()",
+					":IsKeyDown()", ":IsMouseButtonPressed()", ":GetMouseLocation()", ":GetKeysPressed()", ":GetMouseDelta()", ":GetFocusedTextBox()", ":GetGamepadState()",
+					":JSONEncode()", ":JSONDecode()", ":GenerateGUID()", ":UrlEncode()", ":GetAsync()", ":PostAsync()", ":RequestAsync()",
+					":BindToRenderStep()", ":UnbindFromRenderStep()", ":IsClient()", ":IsServer()", ":IsStudio()", ":IsRunning()",
+					":AddItem()", ":GetTagged()", ":GetTagged()", ":GetInstanceAddedSignal()", ":GetInstanceRemovedSignal()",
+					":Teleport()", ":TeleportAsync()", ":TeleportToPlaceInstance()", ":PromptPurchase()", ":PromptGamePassPurchase()", ":UserOwnsGamePassAsync()", ":GetProductInfo()",
+					":SetCore()", ":SetCoreGuiEnabled()", ":GetCore()", ":SendAsync()", ":DisplayBubble()",
+					":SetAsync()", ":UpdateAsync()", ":GetDataStore()", ":RemoveAsync()", ":IncrementAsync()",
+					":GetChildren()", ":GetFocusedTextBox()", ":CaptureFocus()", ":ReleaseFocus()", ":SelectionImageObject()", ":TweenPosition()", ":TweenSize()", ":TweenSizeAndPosition()",
+					":Lerp()", ":Inverse()", ":ToWorldSpace()", ":ToObjectSpace()", ":PointToWorldSpace()", ":PointToObjectSpace()", ":VectorToWorldSpace()", ":VectorToObjectSpace()", ":GetComponents()", ":ToEulerAnglesXYZ()", ":ToEulerAnglesYXZ()", ":ToOrientation()", ":ToAxisAngle()", ":Dot()", ":Cross()", ":Angle()", ":FuzzyEq()", ":Min()", ":Max()", ":Floor()", ":Ceil()", ":Abs()", ":Sign()",
+					":ToHSV()", ":ToHex()", ":NextInteger()", ":NextNumber()", ":NextUnitVector()", ":Shuffle()", ":Clone()"
+				])
                     AddIntellisense(Key, "Function", Key, Key.includes(":") ? Key.substring(1, Key.length) : Key);
 
+				// -- [Drawing Properties] --
                 for (const Key of ["Visible", "Color", "Transparency", "Thickness", "From", "To", "Text", "Size", "Center", "Outline", "OutlineColor", "Position", "TextBounds", "Font", "Data", "Rounding", "NumSides", "Radius", "Filled", "PointA", "PointB", "PointC", "PointD"])
 					AddIntellisense(Key, "Property", "Property for Drawing Library", Key);
 
